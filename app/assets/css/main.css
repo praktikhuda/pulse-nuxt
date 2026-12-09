@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+    themes: night --default, light;
+}
+
+@custom-variant dark (&:where([data-theme=night], [data-theme=night] *));
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("@/assets/font/jetbrains-mono/jetbrains-mono-v24-latin-regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("@/assets/font/jetbrains-mono/jetbrains-mono-v24-latin-500.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("@/assets/font/jetbrains-mono/jetbrains-mono-v24-latin-600.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("@/assets/font/jetbrains-mono/jetbrains-mono-v24-latin-700.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@theme {
+    --font-custom: var(--font-sans);
+    --font-sans: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="light"] {
+    --color-base-100: #FFFFFF;
+    --color-base-200: #F8FAFC;
+    --color-base-300: #E2E8F0;
+    --color-base-content: #0F172A;
+    --color-primary: #059669;
+    --color-primary-content: #FFFFFF;
+    --bg-canvas: #F8FAFC;
+    --bg-surface: #FFFFFF;
+    --bg-elevated: #F1F5F9;
+    --border-subtle: #E2E8F0;
+    --border-hover: #CBD5E1;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #64748B;
+    --accent-emerald: #059669;
+    --accent-emerald-hover: #047857;
+    --accent-emerald-ink: #FFFFFF;
+}
+
+[data-theme="night"] {
+    --color-base-100: #111613;
+    --color-base-200: #090C0A;
+    --color-base-300: #1E2922;
+    --color-base-content: #F3F4F6;
+    --color-primary: #34D399;
+    --color-primary-content: #052E16;
+    --color-secondary: #161D19;
+    --color-secondary-content: #F3F4F6;
+    --color-accent: #4ADE80;
+    --color-accent-content: #052E16;
+    --bg-canvas: #090C0A;
+    --bg-surface: #111613;
+    --bg-elevated: #161D19;
+    --border-subtle: #1E2922;
+    --border-hover: #2A3B30;
+    --text-primary: #F3F4F6;
+    --text-secondary: #9CA3AF;
+    --text-muted: #6B7280;
+    --accent-emerald: #34D399;
+    --accent-emerald-hover: #4ADE80;
+    --accent-emerald-ink: #052E16;
+}
+
+@layer base {
+    html,
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    code,
+    pre,
+    .font-mono {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+.relay-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.75rem;
+}
+
+.relay-card-hover {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.75rem;
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.relay-card-hover:hover {
+    border-color: var(--border-hover);
+    background-color: var(--bg-elevated);
+}
+
+.relay-btn-primary {
+    background-color: var(--accent-emerald);
+    color: var(--accent-emerald-ink);
+    font-weight: 600;
+    border-radius: 0.5rem;
+    transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.relay-btn-primary:hover:not(:disabled) {
+    background-color: var(--accent-emerald-hover);
+}
+
+.relay-btn-ghost {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.5rem;
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.relay-btn-ghost:hover:not(:disabled) {
+    border-color: var(--border-hover);
+    background-color: var(--bg-elevated);
+}
+
+.relay-badge-emerald {
+    background-color: rgba(52, 211, 153, 0.1);
+    color: #34D399;
+    border: 1px solid rgba(52, 211, 153, 0.2);
+}
