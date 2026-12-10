@@ -17,7 +17,7 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      titleTemplate: "%s · PULSE AI Gateway",
+      // titleTemplate ada di app/app.vue (fungsi di sini tidak ikut prerender).
       title: "PULSE AI Gateway",
       htmlAttrs: {
         lang: "id",

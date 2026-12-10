@@ -6,7 +6,8 @@
     maxAge: 60 * 60 * 24 * 7, // 7 hari (dalam detik)
     path: '/',
     sameSite: 'lax',
-    secure: false, // development / local http
+    // Produksi (HTTPS) wajib secure agar cookie tidak terkirim via HTTP.
+    secure: process.env.NODE_ENV === 'production',
   });
 
   const user = useState('auth_user', () => null);

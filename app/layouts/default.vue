@@ -85,7 +85,7 @@ const openTema = () => {
 
 const handleLogout = async () => {
   try {
-    await fetch('/api/admin/logout', {
+    await fetch(`${config.public.relayApiBase || config.public.apiBase}/api/admin/logout`, {
       method: 'POST',
       credentials: 'include',
     });

@@ -6,6 +6,11 @@ definePageMeta({
   layout: false,
 })
 
+useHead({
+  title: "Masuk Admin",
+  meta: [{ name: "robots", content: "noindex, nofollow" }],
+});
+
 const config = useRuntimeConfig()
 const apiBase = config.public.relayApiBase || config.public.apiBase
 
@@ -22,7 +27,7 @@ const handleLogin = async () => {
   loading.value = true
   errorMsg.value = ''
   try {
-    const res = await fetch('/api/admin/login', {
+    const res = await fetch(`${apiBase}/api/admin/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
