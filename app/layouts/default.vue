@@ -8,7 +8,8 @@ import {
   Check,
   ChevronRight,
   LogOut,
-  Sparkles
+  Sparkles,
+  UserCheck
 } from "lucide-vue-next";
 
 import { sidebarMenus } from "~/utils/Menus";

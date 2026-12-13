@@ -1,0 +1,7 @@
+{
+  "authMode": "standalone",
+  "apiBase": "http://localhost:3000",
+  "relayApiBase": "http://localhost:3000",
+  "ssoLoginUrl": "http://localhost:3001",
+  "appUrl": "http://localhost:3001"
+}

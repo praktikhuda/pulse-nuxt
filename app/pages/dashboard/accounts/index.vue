@@ -158,33 +158,32 @@ onMounted(() => {
       </div>
     </div>
 
-    <!-- Quick Endpoints Info Box -->
+    <!-- Providers Grid (9Router style) -->
     <div class="p-4 rounded-3xl bg-base-100 border border-base-300/80 space-y-3">
       <div class="text-xs font-bold text-base-content/70 uppercase tracking-wider">
-        Scoped Endpoint Hermes & OpenAI Compatibility
+        Providers
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2">
-        <div
-          v-for="scope in [
-            { code: 'ag', label: 'AI Relay AG', desc: 'Gemini 3.8 / Pro via Antigravity' },
-            { code: 'cx', label: 'AI Relay CX', desc: 'GPT-6 Luna via OpenAI Codex' },
-            { code: 'groq', label: 'AI Relay Groq', desc: 'Qwen & Llama ultra-fast LPUs' },
-            { code: 'kr', label: 'AI Relay Kiro', desc: 'Claude Haiku & Sonnet AWS' },
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <NuxtLink
+          v-for="prov in [
+            { id: 'codex', label: 'OpenAI Codex', desc: 'OAuth OpenAI Codex & GPT-6 Luna', count: (quotas || []).filter(a => a.provider === 'codex').length },
+            { id: 'kiro', label: 'Kiro', desc: 'OAuth AWS Kiro & Claude Sonnet/Haiku', count: (quotas || []).filter(a => a.provider === 'kiro').length },
+            { id: 'apikey', label: 'API Key', desc: 'Groq, AISubs, Rinsdev & Custom OpenAI', count: (quotas || []).filter(a => a.provider !== 'codex' && a.provider !== 'kiro').length },
           ]"
-          :key="scope.code"
-          class="p-3 rounded-2xl bg-base-200/50 border border-base-300/50 flex flex-col justify-between"
+          :key="prov.id"
+          :to="`/dashboard/accounts/${prov.id}`"
+          class="p-4 rounded-2xl bg-base-200/50 border border-base-300/50 hover:border-primary/50 hover:bg-base-200 transition-all flex items-center justify-between gap-3 cursor-pointer"
         >
           <div>
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-xs text-base-content">{{ scope.label }}</span>
-              <span class="badge badge-xs badge-primary font-mono">/{{ scope.code }}/v1</span>
+            <div class="font-bold text-sm text-base-content">{{ prov.label }}</div>
+            <p class="text-[11px] text-base-content/60 mt-0.5">{{ prov.desc }}</p>
+            <div class="mt-2 text-xs font-mono">
+              <span v-if="prov.count > 0" class="text-emerald-400">● {{ prov.count }} Connected</span>
+              <span v-else class="text-base-content/40">No connections</span>
             </div>
-            <p class="text-[11px] text-base-content/60 mt-1">{{ scope.desc }}</p>
           </div>
-          <div class="mt-2 text-[10px] text-base-content/40 font-mono">
-            {{ modelsByScope[scope.code]?.length || 0 }} model tersedia
-          </div>
-        </div>
+          <span class="text-base-content/40 text-xs">→</span>
+        </NuxtLink>
       </div>
     </div>
 
